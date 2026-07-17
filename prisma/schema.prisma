@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ContractStatus {
+  ativo
+  encerrado
+}
+
+enum PaymentStatus {
+  previsto
+  recebido
+  atrasado
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model CompanyProfile {
+  id                 String   @id @default(cuid())
+  legalName          String
+  tradeName          String?
+  cnpj               String   @unique
+  taxCode            String
+  serviceDescription String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Client {
+  id        String     @id @default(cuid())
+  name      String
+  notes     String?
+  contracts Contract[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Contract {
+  id              String           @id @default(cuid())
+  title           String
+  clientId        String
+  client          Client           @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  startDate       DateTime?
+  endDate         DateTime?
+  baseAmountCents Int
+  status          ContractStatus   @default(ativo)
+  notes           String?
+  payments        MonthlyPayment[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model MonthlyPayment {
+  id          String        @id @default(cuid())
+  contractId  String
+  contract    Contract      @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  year        Int
+  month       Int
+  amountCents Int
+  status      PaymentStatus @default(previsto)
+  receivedAt  DateTime?
+  notes       String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([contractId, year, month])
+  @@index([year, month, status])
+}

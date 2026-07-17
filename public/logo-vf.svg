@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-label="Vinicius Feitosa Serviços em TI">
+  <defs>
+    <linearGradient id="bgFade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B3A6E" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#1a1a1a" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="280" fill="url(#bgFade)"/>
+  <!-- Decorative swoop -->
+  <path d="M118 42 C160 58, 188 78, 210 118" fill="none" stroke="#B8BDC7" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <!-- V (script-inspired) -->
+  <path d="M48 48 C72 52, 92 78, 108 128 C118 158, 128 188, 138 218 C112 168, 86 118, 62 92 C54 84, 46 72, 48 48 Z" fill="#0B3A6E"/>
+  <path d="M138 218 C152 168, 172 118, 198 78 C210 60, 228 48, 248 44 C220 70, 198 112, 180 158 C168 186, 156 204, 138 218 Z" fill="#0B3A6E"/>
+  <!-- F -->
+  <path d="M168 58 H248 V78 H196 V118 H236 V138 H196 V198 H168 Z" fill="#1C1C1C"/>
+  <!-- Name -->
+  <text x="160" y="248" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic" fill="#1C1C1C">Vinicius Feitosa</text>
+  <!-- Subtitle -->
+  <line x1="48" y1="262" x2="98" y2="262" stroke="#1C1C1C" stroke-width="1"/>
+  <text x="160" y="266" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#1C1C1C">SERVIÇOS EM TI</text>
+  <line x1="222" y1="262" x2="272" y2="262" stroke="#1C1C1C" stroke-width="1"/>
+</svg>
