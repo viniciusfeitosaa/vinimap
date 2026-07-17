@@ -1,23 +1,26 @@
-import { auth } from "@/lib/auth";
+import NextAuth from "next-auth";
 import { NextResponse } from "next/server";
+import { authConfig } from "@/lib/auth.config";
+
+const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
+  const { pathname, search } = req.nextUrl;
   const isLoggedIn = !!req.auth;
-  const isLogin = req.nextUrl.pathname.startsWith("/login");
-  const isAuthApi = req.nextUrl.pathname.startsWith("/api/auth");
+  const isLogin = pathname.startsWith("/login");
+  const isAuthApi = pathname.startsWith("/api/auth");
 
   if (isAuthApi) {
     return NextResponse.next();
   }
 
   if (!isLoggedIn && !isLogin) {
-    const url = new URL("/login", req.nextUrl.origin);
-    url.searchParams.set("callbackUrl", req.nextUrl.pathname);
-    return NextResponse.redirect(url);
+    const callbackUrl = `${pathname}${search}`;
+    return NextResponse.redirect(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
   }
 
   if (isLoggedIn && isLogin) {
-    return NextResponse.redirect(new URL("/painel", req.nextUrl.origin));
+    return NextResponse.redirect("/painel");
   }
 
   return NextResponse.next();

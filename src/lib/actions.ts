@@ -17,16 +17,21 @@ async function requireUser() {
   return session;
 }
 
+function safeCallbackUrl(value: string): string {
+  if (value.startsWith("/") && !value.startsWith("//")) return value;
+  return "/painel";
+}
+
 export async function loginAction(formData: FormData): Promise<void> {
   const email = String(formData.get("email") ?? "").toLowerCase().trim();
   const password = String(formData.get("password") ?? "");
-  const callbackUrl = String(formData.get("callbackUrl") ?? "/painel");
+  const callbackUrl = safeCallbackUrl(String(formData.get("callbackUrl") ?? "/painel"));
 
   try {
     await signIn("credentials", {
       email,
       password,
-      redirectTo: callbackUrl || "/painel",
+      redirectTo: callbackUrl,
     });
   } catch (error) {
     if (error instanceof AuthError) {

@@ -1,5 +1,11 @@
-import Image from "next/image";
 import { loginAction } from "@/lib/actions";
+
+function safeCallbackUrl(value?: string) {
+  if (!value) return "/painel";
+  // Only allow relative paths to avoid redirecting to localhost/0.0.0.0 behind preview
+  if (value.startsWith("/") && !value.startsWith("//")) return value;
+  return "/painel";
+}
 
 export default async function LoginPage({
   searchParams,
@@ -8,6 +14,7 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
   const hasError = params.error === "CredentialsSignin";
+  const callbackUrl = safeCallbackUrl(params.callbackUrl);
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-12">
@@ -24,13 +31,13 @@ export default async function LoginPage({
       <div className="absolute bottom-24 left-[18%] h-2 w-2 rounded-full bg-vf-blue-soft/50 glow-dot" />
 
       <div className="relative z-10 w-full max-w-md animate-fade-up text-center">
-        <Image
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/logo-vf.svg"
           alt="Vinicius Feitosa — SERVIÇOS EM TI"
           width={220}
           height={190}
           className="mx-auto"
-          priority
         />
         <h1 className="vf-display mt-2 text-3xl text-vf-charcoal sm:text-4xl">
           Vinicius Feitosa
@@ -43,7 +50,7 @@ export default async function LoginPage({
         </p>
 
         <form action={loginAction} className="mt-8 space-y-4 text-left animate-fade-up-delay-2">
-          <input type="hidden" name="callbackUrl" value={params.callbackUrl ?? "/painel"} />
+          <input type="hidden" name="callbackUrl" value={callbackUrl} />
           <label className="block text-sm font-semibold text-vf-charcoal">
             E-mail
             <input

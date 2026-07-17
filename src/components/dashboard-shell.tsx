@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logoutAction } from "@/lib/actions";
@@ -19,7 +18,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="border-b border-[rgba(11,58,110,0.1)] bg-[rgba(255,255,255,0.55)] px-5 py-6 backdrop-blur-md lg:border-b-0 lg:border-r">
         <Link href="/painel" className="mb-8 flex flex-col items-start gap-3">
-          <Image src="/logo-vf.svg" alt="Vinicius Feitosa" width={160} height={140} priority />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-vf.svg" alt="Vinicius Feitosa" width={160} height={140} />
           <div>
             <p className="vf-display text-xl text-vf-charcoal">Vinicius Feitosa</p>
             <p className="mt-1 text-xs tracking-[0.22em] text-vf-muted uppercase">
